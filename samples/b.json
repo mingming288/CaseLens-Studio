@@ -1,0 +1,452 @@
+{
+  "name": "IoT Mini · Rev B",
+  "width": 80,
+  "depth": 44,
+  "radius": 3.0,
+  "source": {
+    "kind": "synthetic",
+    "note": "合成控制板 B 版，预设接口偏移、按键增高、缺失高度和两处电容位移。"
+  },
+  "parts": [
+    {
+      "ref": "H1",
+      "model": "MOUNT-3",
+      "x": 4.6,
+      "y": 4.6,
+      "angle": 0,
+      "side": "top",
+      "height": 0,
+      "evidence": "合成样例 · 预设高度"
+    },
+    {
+      "ref": "H2",
+      "model": "MOUNT-3",
+      "x": 75.4,
+      "y": 39.4,
+      "angle": 0,
+      "side": "top",
+      "height": 0,
+      "evidence": "合成样例 · 预设高度"
+    },
+    {
+      "ref": "J1",
+      "model": "PORT-10",
+      "x": 49.46,
+      "y": 4.14,
+      "angle": 0,
+      "side": "top",
+      "height": 2.6,
+      "evidence": "合成样例 · 预设高度"
+    },
+    {
+      "ref": "J2",
+      "model": "PORT-8",
+      "x": 76.4,
+      "y": 21.6,
+      "angle": 90,
+      "side": "top",
+      "height": 2.45,
+      "evidence": "合成样例 · 预设高度"
+    },
+    {
+      "ref": "SW1",
+      "model": "KEY-TALL",
+      "x": 10.5,
+      "y": 13,
+      "angle": 0,
+      "side": "top",
+      "height": 3.15,
+      "evidence": "合成样例 · 预设高度"
+    },
+    {
+      "ref": "SW2",
+      "model": "KEY-LOW",
+      "x": 22,
+      "y": 13,
+      "angle": 0,
+      "side": "top",
+      "height": 2.0,
+      "evidence": "合成样例 · 预设高度"
+    },
+    {
+      "ref": "U1",
+      "model": "QFN-64",
+      "x": 36,
+      "y": 24.2,
+      "angle": 0,
+      "side": "top",
+      "height": 1.0,
+      "evidence": "合成样例 · 预设高度"
+    },
+    {
+      "ref": "U2",
+      "model": "QFN-32",
+      "x": 14.8,
+      "y": 28.8,
+      "angle": 0,
+      "side": "top",
+      "height": 0.95,
+      "evidence": "合成样例 · 预设高度"
+    },
+    {
+      "ref": "U3",
+      "model": "QFN-24",
+      "x": 56.2,
+      "y": 22.8,
+      "angle": 0,
+      "side": "top",
+      "height": null,
+      "evidence": "合成样例 · 未提供高度"
+    },
+    {
+      "ref": "U4",
+      "model": "DFN-8",
+      "x": 63.6,
+      "y": 8.45,
+      "angle": 0,
+      "side": "top",
+      "height": 0.85,
+      "evidence": "合成样例 · 预设高度"
+    },
+    {
+      "ref": "D1",
+      "model": "LED-0805",
+      "x": 47,
+      "y": 39.4,
+      "angle": 0,
+      "side": "top",
+      "height": 1.05,
+      "evidence": "合成样例 · 预设高度"
+    },
+    {
+      "ref": "D2",
+      "model": "LED-0805",
+      "x": 52,
+      "y": 39.4,
+      "angle": 0,
+      "side": "top",
+      "height": 1.05,
+      "evidence": "合成样例 · 预设高度"
+    },
+    {
+      "ref": "D3",
+      "model": "LED-0805",
+      "x": 57,
+      "y": 39.4,
+      "angle": 0,
+      "side": "top",
+      "height": 1.05,
+      "evidence": "合成样例 · 预设高度"
+    },
+    {
+      "ref": "D4",
+      "model": "LED-0805",
+      "x": 62,
+      "y": 39.4,
+      "angle": 0,
+      "side": "top",
+      "height": 1.05,
+      "evidence": "合成样例 · 预设高度"
+    },
+    {
+      "ref": "R1",
+      "model": "R-0603",
+      "x": 47,
+      "y": 35.6,
+      "angle": 0,
+      "side": "top",
+      "height": 0.45,
+      "evidence": "合成样例 · 预设高度"
+    },
+    {
+      "ref": "R2",
+      "model": "R-0603",
+      "x": 52,
+      "y": 35.6,
+      "angle": 0,
+      "side": "top",
+      "height": 0.45,
+      "evidence": "合成样例 · 预设高度"
+    },
+    {
+      "ref": "R3",
+      "model": "R-0603",
+      "x": 57,
+      "y": 35.6,
+      "angle": 0,
+      "side": "top",
+      "height": 0.45,
+      "evidence": "合成样例 · 预设高度"
+    },
+    {
+      "ref": "R4",
+      "model": "R-0603",
+      "x": 62,
+      "y": 35.6,
+      "angle": 0,
+      "side": "top",
+      "height": 0.45,
+      "evidence": "合成样例 · 预设高度"
+    },
+    {
+      "ref": "R5",
+      "model": "R-0603",
+      "x": 24,
+      "y": 31.4,
+      "angle": 90,
+      "side": "top",
+      "height": 0.45,
+      "evidence": "合成样例 · 预设高度"
+    },
+    {
+      "ref": "R6",
+      "model": "R-0603",
+      "x": 24,
+      "y": 26.2,
+      "angle": 90,
+      "side": "top",
+      "height": 0.45,
+      "evidence": "合成样例 · 预设高度"
+    },
+    {
+      "ref": "R7",
+      "model": "R-0603",
+      "x": 65,
+      "y": 25.2,
+      "angle": 90,
+      "side": "top",
+      "height": 0.45,
+      "evidence": "合成样例 · 预设高度"
+    },
+    {
+      "ref": "R8",
+      "model": "R-0603",
+      "x": 65,
+      "y": 20.4,
+      "angle": 90,
+      "side": "top",
+      "height": 0.45,
+      "evidence": "合成样例 · 预设高度"
+    },
+    {
+      "ref": "C1",
+      "model": "C-0603",
+      "x": 5.5,
+      "y": 31.4,
+      "angle": 90,
+      "side": "top",
+      "height": 0.6,
+      "evidence": "合成样例 · 预设高度"
+    },
+    {
+      "ref": "C2",
+      "model": "C-0603",
+      "x": 5.5,
+      "y": 26.2,
+      "angle": 90,
+      "side": "top",
+      "height": 0.6,
+      "evidence": "合成样例 · 预设高度"
+    },
+    {
+      "ref": "C3",
+      "model": "C-0603",
+      "x": 33.6,
+      "y": 34,
+      "angle": 0,
+      "side": "top",
+      "height": 0.6,
+      "evidence": "合成样例 · 预设高度"
+    },
+    {
+      "ref": "C4",
+      "model": "C-0603",
+      "x": 38.4,
+      "y": 34,
+      "angle": 0,
+      "side": "top",
+      "height": 0.6,
+      "evidence": "合成样例 · 预设高度"
+    },
+    {
+      "ref": "C5",
+      "model": "C-0603",
+      "x": 33.6,
+      "y": 13.6,
+      "angle": 0,
+      "side": "top",
+      "height": 0.6,
+      "evidence": "合成样例 · 预设高度"
+    },
+    {
+      "ref": "C6",
+      "model": "C-0603",
+      "x": 38.4,
+      "y": 13.6,
+      "angle": 0,
+      "side": "top",
+      "height": 0.6,
+      "evidence": "合成样例 · 预设高度"
+    },
+    {
+      "ref": "C7",
+      "model": "C-0603",
+      "x": 47.6,
+      "y": 25.2,
+      "angle": 90,
+      "side": "top",
+      "height": 0.6,
+      "evidence": "合成样例 · 预设高度"
+    },
+    {
+      "ref": "C8",
+      "model": "C-0603",
+      "x": 47.6,
+      "y": 20.4,
+      "angle": 90,
+      "side": "top",
+      "height": 0.6,
+      "evidence": "合成样例 · 预设高度"
+    },
+    {
+      "ref": "C9",
+      "model": "C-0603",
+      "x": 33.6,
+      "y": 5.2,
+      "angle": 0,
+      "side": "bottom",
+      "height": 0.6,
+      "evidence": "合成样例 · 预设高度"
+    },
+    {
+      "ref": "C10",
+      "model": "C-0603",
+      "x": 38.4,
+      "y": 5.2,
+      "angle": 0,
+      "side": "bottom",
+      "height": 0.6,
+      "evidence": "合成样例 · 预设高度"
+    },
+    {
+      "ref": "P1",
+      "model": "PAD-2.54",
+      "x": 6.0,
+      "y": 39.4,
+      "angle": 0,
+      "side": "top",
+      "height": 0.05,
+      "evidence": "合成样例 · 预设高度"
+    },
+    {
+      "ref": "P2",
+      "model": "PAD-2.54",
+      "x": 8.54,
+      "y": 39.4,
+      "angle": 0,
+      "side": "top",
+      "height": 0.05,
+      "evidence": "合成样例 · 预设高度"
+    },
+    {
+      "ref": "P3",
+      "model": "PAD-2.54",
+      "x": 11.08,
+      "y": 39.4,
+      "angle": 0,
+      "side": "top",
+      "height": 0.05,
+      "evidence": "合成样例 · 预设高度"
+    },
+    {
+      "ref": "P4",
+      "model": "PAD-2.54",
+      "x": 13.62,
+      "y": 39.4,
+      "angle": 0,
+      "side": "top",
+      "height": 0.05,
+      "evidence": "合成样例 · 预设高度"
+    },
+    {
+      "ref": "P5",
+      "model": "PAD-2.54",
+      "x": 16.16,
+      "y": 39.4,
+      "angle": 0,
+      "side": "top",
+      "height": 0.05,
+      "evidence": "合成样例 · 预设高度"
+    },
+    {
+      "ref": "P6",
+      "model": "PAD-2.54",
+      "x": 18.7,
+      "y": 39.4,
+      "angle": 0,
+      "side": "top",
+      "height": 0.05,
+      "evidence": "合成样例 · 预设高度"
+    },
+    {
+      "ref": "P7",
+      "model": "PAD-2.54",
+      "x": 21.24,
+      "y": 39.4,
+      "angle": 0,
+      "side": "top",
+      "height": 0.05,
+      "evidence": "合成样例 · 预设高度"
+    },
+    {
+      "ref": "P8",
+      "model": "PAD-2.54",
+      "x": 23.78,
+      "y": 39.4,
+      "angle": 0,
+      "side": "top",
+      "height": 0.05,
+      "evidence": "合成样例 · 预设高度"
+    },
+    {
+      "ref": "TP1",
+      "model": "TEST-PAD",
+      "x": 14.0,
+      "y": 4.6,
+      "angle": 0,
+      "side": "top",
+      "height": 0.05,
+      "evidence": "合成样例 · 预设高度"
+    },
+    {
+      "ref": "TP2",
+      "model": "TEST-PAD",
+      "x": 17.8,
+      "y": 4.6,
+      "angle": 0,
+      "side": "top",
+      "height": 0.05,
+      "evidence": "合成样例 · 预设高度"
+    },
+    {
+      "ref": "TP3",
+      "model": "TEST-PAD",
+      "x": 21.6,
+      "y": 4.6,
+      "angle": 0,
+      "side": "top",
+      "height": 0.05,
+      "evidence": "合成样例 · 预设高度"
+    },
+    {
+      "ref": "TP4",
+      "model": "TEST-PAD",
+      "x": 25.4,
+      "y": 4.6,
+      "angle": 0,
+      "side": "top",
+      "height": 0.05,
+      "evidence": "合成样例 · 预设高度"
+    }
+  ]
+}
