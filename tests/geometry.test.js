@@ -151,6 +151,8 @@ test('Z 偏高或偏低时只扩一条边，新孔中心随扩孔移动一半', 
 test('连续扫描左右偏移，验证最小切削量和最小位移，按原始数值复验', () => {
   const { a, b, spec } = fixture();
   spec.ports[0].hole.w = 8.25;
+  spec.ports[0].hole.z = 1.4142135623730951;
+  spec.ports[0].hole.h = 4.123456789123456;
   for (let i = -75; i <= 75; i++) {
     const shift = i / 17;
     b.parts[0].x = 20 + shift;
@@ -159,6 +161,8 @@ test('连续扫描左右偏移，验证最小切削量和最小位移，按原�
     assert.ok(Math.abs(p.lock.move + Math.sign(shift) * deficit) < 1e-9);
     assert.ok(Math.abs(p.repair.w - 8.25 - deficit) < 1e-9);
     assert.ok(Math.abs(p.repair.u - 20 - Math.sign(shift) * deficit / 2) < 1e-9);
+    assert.equal(p.repair.z, spec.ports[0].hole.z);
+    assert.equal(p.repair.h, spec.ports[0].hole.h);
     const cut = structuredClone(spec);
     cut.ports[0].hole = p.repair;
     const recheck = analyze(a, b, cut);
@@ -201,7 +205,7 @@ test('缺少接口、换料、转向、翻面和未知型号均不可直接复�
     ({ b }) => { b.parts[0].side = 'bottom'; },
     ({ a, b }) => { a.parts[0].side = b.parts[0].side = 'bottom'; }
   ];
-  for (const model of ['未知', 'UNKNOWN', '', 'N/A', '?']) {
+  for (const model of ['未知', '未提供', 'UNKNOWN', '', 'N/A', '?']) {
     cases.push(({ a, b }) => { a.parts[0].model = b.parts[0].model = model; });
   }
   for (const change of cases) {

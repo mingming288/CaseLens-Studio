@@ -155,7 +155,7 @@
     return ports.find(q => p !== q && p.edge === q.edge && meet(rect, q.hole));
   }
 
-  const unknownModel = /^(?:[-—?]+|未知|未标注|未填写|未指定|未确认|未识别|无|缺失|待定|暂无|unknown|null|undefined|n\/?a|none|tbd)$/i;
+  const unknownModel = /^(?:[-—?]+|未知|未标注|未填写|未指定|未确认|未识别|未提供|无|缺失|待定|暂无|unknown|null|undefined|n\/?a|none|tbd)$/i;
 
   function invalidReason(board, ports, p, old, part) {
     if (outside(board, p.edge, p.hole)) return '原孔超出板边直线段';
@@ -207,10 +207,10 @@
     const extra = {};
     for (const side of Object.keys(margins)) extra[side] = Math.max(0, -margins[side]);
     const repair = {
-      u: clean(hole.u + (extra.right - extra.left) / 2),
-      z: clean(hole.z + (extra.up - extra.down) / 2),
-      w: clean(hole.w + extra.left + extra.right),
-      h: clean(hole.h + extra.down + extra.up)
+      u: extra.right === extra.left ? hole.u : clean(hole.u + (extra.right - extra.left) / 2),
+      z: extra.up === extra.down ? hole.z : clean(hole.z + (extra.up - extra.down) / 2),
+      w: extra.left || extra.right ? clean(hole.w + extra.left + extra.right) : hole.w,
+      h: extra.down || extra.up ? clean(hole.h + extra.down + extra.up) : hole.h
     };
     let repairReason = '';
     const hit = neighbour(spec.ports, p, repair);

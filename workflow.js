@@ -35,7 +35,7 @@
         const part = b.parts.find(c => c.ref === p.ref);
         const key = axis(port);
         const before = part[key];
-        part[key] = Number((part[key] + p.lock.move).toFixed(9));
+        part[key] = Number((part[key] + p.lock.move).toFixed(11));
         edits.push({ref: p.ref, axis:key, delta:p.lock.move, before, after:part[key]});
       } else {
         if (!p.repair) { blocked.push({ref:p.ref, reason:p.repairReason}); continue; }
