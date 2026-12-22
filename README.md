@@ -2,14 +2,79 @@
 
 #嘉立创EDA AI生态热身赛
 
-在同一套旧壳约束下复核两版 PCB，给出接口允许移动的范围、开孔逐边修改量、器件超高与缺测位置。先对齐板框，复核定位基准，再做修改前后对照。
+**改版后还能沿用旧壳吗？** CaseLens 将两版 PCB 放在同一个旧壳坐标系下，计算接口四边余量与器件净高，比较移动接口和扩大开孔两种方案。报告会保留修正后仍存在的冲突和缺测项。当前版本为 0.1.0，本地开发版。
+
+## 打开第一份报告
+
+使用 Node.js 18 或更新版本，核心检测器、命令行与离线报告均无第三方依赖。从本目录运行下面的命令。
+
+```sh
+node caselens.js --demo
+```
+
+用浏览器打开 `build/demo/index.html`。点击「允许扩孔」和「模拟修改 J1 并复检」，观察右侧条纹消失，SW1 超高和 U3 缺测仍保留。点击「看剖面」定位按键。修改右下角的限高、公差或开孔后会重新计算。修改保存在本次页面中，刷新前可导出输入数据包。
+
+- `index.html` 是可单独打开、断网使用的交互工作台。支持直接载入 `bundle.json`，也可同时载入 `a.json`、`b.json` 和 `shell.json`。
+- `report.md` 记录修改前后余量、位号变化、剩余冲突及按型号和安装面整理的待测清单。
+- `report.json` 含 `base`、`current`、`lock`、`expand`。每个方案的 `simulated` 保留复算输入，`result` 是重新执行检测器得到的结果。
+- `bundle.json` 是两份原始输入和外壳约束。复现时使用 `node caselens.js --bundle build/demo/bundle.json --out build/replay`。
+
+每次运行使用一个新输出目录，避免覆盖旧记录。默认只在程序错误时返回非零。加 `--check` 时按原始 B 版返回 0 通过、1 输入或运行错误、2 有冲突、3 待核实。若同时有冲突和缺测，返回 2 并列出两类问题。
+
+## 四个可复现案例
+
+在仓库根目录依次运行。输出均为 mm。
+
+```sh
+node caselens.js --base samples/a.json --rev samples/a.json --shell samples/shell.json --out build/01-baseline
+node caselens.js --base samples/a.json --rev samples/b.json --shell samples/shell.json --out build/02-revision
+node caselens.js --bundle samples/slim.json --out build/03-slim
+node caselens.js --base samples/a.json --rev samples/b.json --shell samples/natural-language/shell.json --out build/04-codex
+```
+
+| 案例 | 修改前预期 | 两个方案分别复检后 |
+| --- | --- | --- |
+| 01 原板重复输入 | 44 个位号，0 变化，J1 左右各 +0.35，整板通过 | 无需修改 |
+| 02 双接口控制板改版 | 5 个位号变化，J1 右侧 −0.85，SW1 上盖 −0.40，U3 高度未知 | 锁壳时 J1 沿 X 移 −0.85，或右扩 0.85。右侧均为 0，保留 SW1 和 U3 |
+| 03 薄壳按键 | 上盖 1.90，按键 2.00，公差 0.30，J1 右侧 −0.90 | J1 右侧为 0，按键仍有 0.40 干涉 |
+| 04 中文约束回放 | 原文中的 1 厘米与四分之一毫米分别转为 10 和 0.25。仅检查 J1 开孔，仍校验全部高度 | 与 02 的 J1、SW1、U3 一致 |
+
+[手算依据](samples/README.md) · [输入格式、公式与边界](docs/数据约定.md) · [Codex 提取原文与输出说明](samples/natural-language/README.md)
+
+## 接入嘉立创 EDA 专业版
+
+先保存两版工程。准备 Python 3.9 或更新版本和嘉立创 EDA 专业版桌面客户端。使用实际有权处理的工程。脚本会复制目录中的相关工程文件到临时目录，通过 CLI 打开隔离副本，读取器件后关闭临时会话。板框取自打开前副本中的 PCB 文档。采集只支持单 PCB、单一无旋转矩形或圆角矩形板框。
+
+```sh
+python3 scripts/capture.py --project "/path/to/RevA/board.eprj3" --out private/a.json
+python3 scripts/capture.py --project "/path/to/RevB/board.eprj3" --out private/b.json
+```
+
+将 [旧壳示例](samples/shell.json) 另存为 `private/shell.json`。根据[实测记录表](docs/实测记录模板.md)更换板面净高、定位位号、接口和开孔数据。未知尺寸请先测量，禁止沿用演示值作为装配依据。然后运行下面的命令。
+
+```sh
+node caselens.js --base private/a.json --rev private/b.json --shell private/shell.json --out build/product-01
+```
+
+[采集说明及副本试移](docs/采集.md) · [公开样板与验收记录](docs/首轮验收.md)
+
+## 检测范围
+
+- 逐位号核对两版位置、安装面、角度、型号与高度。顶面接口仅支持直边矩形开孔与给定插头截面。按两板各自的器件高度复核平面上盖与底盖。
+- 板框、指定基准、接口朝向或伸出条件不匹配时暂停相应的接口建议。同侧孔重叠、扩孔越界或与相邻孔相接时拒绝相应方案。
+- 高度未知一律用 `null`。按相同型号和安装面归组便于安排测量。仅在确认封装与安装条件相同并填写依据时才共用测量结果。
+- 报告中的方案只修改内存副本，不写回工程。零余量处于给定公差的边界。工具未覆盖三维壳内结构、螺柱、线束、壳体强度、电气布线或实际插拔验证。
+- 报告包含工程名、布局和元件型号，应按工程授权范围保管。工作台无需联网。仅在主动使用独立的 Codex 辅助流程时提供获准处理的尺寸文字。
+
+## 运行测试
+
+```sh
+node --test tests/*.test.js
+python3 -m unittest discover -s tests -p 'test_*.py'
+```
+
+若开发环境已有 Playwright 与 Chromium，可另运行 `node tests/browser.cjs`。可通过环境变量 `BROWSER` 指定 Chromium 可执行文件。该项只访问临时生成的本地页面。
 
 ## 开发记录
 
-2026-12-18 曾用公开的单板样本做本地可行性试验，保留原始记录。2026-12-22 官网入口已由审核中变为提交作品，正式实现独立建库。验收基于报名时提交的目标，预研代码与记录保留在原目录，本库不包含该代码或第三方工程原件。
-
-## 首轮验收
-
-1. 在旧壳固定或可切削两种条件下复核同一偏移，复验后仍报告其他冲突。
-2. 按位号记录位置、朝向、安装面与高度变化，缺资料时不判整体通过。
-3. 使用嘉立创专业版 CLI 在隔离副本上读回真实数据，区分实板、编辑器试改与合成样例。
+2026-12-18 曾用公开单板做可行性试验。2026-12-22，赛事页面入口从「审核中」变为「提交作品」，据此独立建库开发。原有预研仓库与记录保留，未引入其源代码。当前版本包含原创合成样例、一次 Codex 中文尺寸提取记录和公开样板的试验方法。第三方工程、用户工程与实机采集快照均未纳入源码。尚未完成真实量产改版对及对应外壳的实测验证。
