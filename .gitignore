@@ -1,0 +1,11 @@
+.DS_Store
+*.pyc
+__pycache__/
+*.eprj3
+*.epcb2
+*.esch2
+*.env
+.env*
+build/
+private/
+node_modules/
