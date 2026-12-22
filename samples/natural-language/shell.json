@@ -1,0 +1,23 @@
+{
+  "description": "模拟尺寸，仅评估下边的 J1，使用 H1 和 H2 对位。",
+  "top": 3,
+  "bottom": 1,
+  "tolerance": 0.25,
+  "anchors": ["H1", "H2"],
+  "ports": [
+    {
+      "ref": "J1",
+      "edge": "bottom",
+      "offset": 0,
+      "z": 1.8,
+      "w": 10,
+      "h": 4,
+      "hole": {
+        "u": 48.26,
+        "z": 1.8,
+        "w": 11.2,
+        "h": 5.2
+      }
+    }
+  ]
+}
