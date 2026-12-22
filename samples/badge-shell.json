@@ -1,0 +1,26 @@
+{
+  "description": "Prompt Badge 试验用模拟旧壳。两颗 LED 仅核对相对位置，未确认机械定位。J1 试改来自编辑器副本，开孔、插头与限高参数未实测。",
+  "top": 3,
+  "bottom": 1,
+  "tolerance": 0.25,
+  "anchors": [
+    "LED1",
+    "LED256"
+  ],
+  "ports": [
+    {
+      "ref": "J1",
+      "edge": "bottom",
+      "offset": 0,
+      "z": 1.8,
+      "w": 10,
+      "h": 4,
+      "hole": {
+        "u": 48.26,
+        "z": 1.8,
+        "w": 11.2,
+        "h": 5.2
+      }
+    }
+  ]
+}
