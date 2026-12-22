@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'; connect-src 'none'">
+<title>CaseLens · 板壳复检</title>
+<style><!--styles--></style>
+</head>
+<body>
+<header><div class="wrap head">
+  <div class="brand"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#11253a"/><path d="M25 9H13a4 4 0 0 0-4 4v10a4 4 0 0 0 4 4h12" fill="none" stroke="#76f2c8" stroke-width="3.8" stroke-linecap="round"/><path d="M15 15h12v6H15z" stroke="white" stroke-width="1.7" fill="none"/><path d="M24.5 18H30" stroke="#76f2c8" stroke-width="2.4"/></svg>CaseLens</div>
+  <span class="sub">板壳复检</span>
+  <div class="push actions">
+    <button data-do="import" class="btn"><svg viewBox="0 0 20 20"><path d="M2 9V5q0-1 1-1h5l2 2h7q1 0 1 1v8q0 1-1 1H3q-1 0-1-1Z M3 9h14"/></svg>导入<span>数据</span></button>
+    <button data-do="export" class="btn primary"><svg viewBox="0 0 20 20"><path d="M10 2v11m-4-4 4 4 4-4M3 13v3q0 1 1 1h12q1 0 1-1v-3"/></svg>导出<span>报告</span></button>
+  </div>
+</div></header>
+<main class="wrap">
+  <section id="summary"></section>
+  <div class="grid">
+    <section id="visual" class="card" aria-label="几何核对"></section>
+    <section id="guide" class="card pad" aria-label="修正方案"></section>
+  </div>
+  <div id="messages" role="status"></div>
+  <div class="grid details">
+    <section class="card" id="records">
+      <div class="row logtop"><h2>检查明细</h2><input type="search" id="filter" placeholder="查找位号或型号" aria-label="查找位号或型号"></div>
+      <div id="tabs" class="row"></div>
+      <div id="rows"></div>
+    </section>
+    <section class="card pad" id="settings"></section>
+  </div>
+  <footer><b>CaseLens · 0.1.0</b><span>仅检查给定接口和板面净高。图示不代表封装外形，打样前需复核实物。</span></footer>
+</main>
+<dialog id="modal" aria-labelledby="modal-title"></dialog>
+<div role="status" id="toast" hidden></div>
+<script id="bundle" type="application/json"><!--data--></script>
+<script><!--code--></script>
+</body>
+</html>
