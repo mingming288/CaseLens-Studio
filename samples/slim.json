@@ -1,0 +1,132 @@
+{
+  "a": {
+    "name": "Slim Key · Rev A",
+    "width": 80,
+    "depth": 44,
+    "radius": 3,
+    "source": {
+      "kind": "synthetic",
+      "note": "合成薄壳控制板，尺寸用于边界回归，未实测。"
+    },
+    "parts": [
+      {
+        "ref": "H1",
+        "model": "MOUNT-3",
+        "x": 4.6,
+        "y": 4.6,
+        "angle": 0,
+        "side": "top",
+        "height": 0,
+        "evidence": "合成样例 · 预设高度"
+      },
+      {
+        "ref": "H2",
+        "model": "MOUNT-3",
+        "x": 75.4,
+        "y": 39.4,
+        "angle": 0,
+        "side": "top",
+        "height": 0,
+        "evidence": "合成样例 · 预设高度"
+      },
+      {
+        "ref": "J1",
+        "model": "PORT-10",
+        "x": 48.26,
+        "y": 4.14,
+        "angle": 0,
+        "side": "top",
+        "height": 1.5,
+        "evidence": "合成样例 · 预设高度"
+      },
+      {
+        "ref": "SW1",
+        "model": "SK15",
+        "x": 10.5,
+        "y": 13,
+        "angle": 0,
+        "side": "top",
+        "height": 1.5,
+        "evidence": "合成样例 · 预设高度"
+      }
+    ]
+  },
+  "b": {
+    "name": "Slim Key · Rev B",
+    "width": 80,
+    "depth": 44,
+    "radius": 3,
+    "source": {
+      "kind": "synthetic",
+      "note": "合成薄壳控制板，尺寸用于边界回归，未实测。"
+    },
+    "parts": [
+      {
+        "ref": "H1",
+        "model": "MOUNT-3",
+        "x": 4.6,
+        "y": 4.6,
+        "angle": 0,
+        "side": "top",
+        "height": 0,
+        "evidence": "合成样例 · 预设高度"
+      },
+      {
+        "ref": "H2",
+        "model": "MOUNT-3",
+        "x": 75.4,
+        "y": 39.4,
+        "angle": 0,
+        "side": "top",
+        "height": 0,
+        "evidence": "合成样例 · 预设高度"
+      },
+      {
+        "ref": "J1",
+        "model": "PORT-10",
+        "x": 49.46,
+        "y": 4.14,
+        "angle": 0,
+        "side": "top",
+        "height": 1.5,
+        "evidence": "合成样例 · 预设高度"
+      },
+      {
+        "ref": "SW1",
+        "model": "SK20",
+        "x": 10.5,
+        "y": 13,
+        "angle": 0,
+        "side": "top",
+        "height": 2,
+        "evidence": "合成样例 · 预设高度"
+      }
+    ]
+  },
+  "spec": {
+    "description": "合成薄壳，原始净高 1.90 mm，预扣 0.30 mm。",
+    "top": 1.9,
+    "bottom": 1,
+    "tolerance": 0.3,
+    "anchors": [
+      "H1",
+      "H2"
+    ],
+    "ports": [
+      {
+        "ref": "J1",
+        "edge": "bottom",
+        "offset": 0,
+        "z": 1.8,
+        "w": 10,
+        "h": 4,
+        "hole": {
+          "u": 48.26,
+          "z": 1.8,
+          "w": 11.2,
+          "h": 5.2
+        }
+      }
+    ]
+  }
+}

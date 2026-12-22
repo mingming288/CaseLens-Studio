@@ -1,6 +1,6 @@
 'use strict';
 (() => {
-  const {review, count, number:n, signed, describe, diff, supplement, canGroup, markdown,
+  const {review, count, number:n, signed, describe, diff, supplement, canGroup, missingGroups, markdown,
     labels, directions, edges, sides, types, axis, unpack, copy, extras} = window.CaseLens;
   const {face, board, section, escape:e} = window.Drawing;
   const $=id=>document.getElementById(id);
@@ -28,12 +28,12 @@
     if (!count(report.current).conflicts && report.current.status==='pass') tab='ports';
     render();
   }
-  function update(candidate) {
+  function update(candidate, keepFields=false) {
     const r=review(candidate);
     data=candidate;report=r;active=false;edited=true;
     if(!data.spec.ports[portIndex]) portIndex=0;
     if(!data.spec.ports.length && mode==='face') mode='board';
-    render();
+    render(keepFields);
   }
   function summary() {
     const r=display(), c=count(r), {b,spec}=data;
@@ -103,11 +103,12 @@
         keyval('原始最小余量',signed(p.worst)+' mm',margin(p.worst))+
         keyval('复检最小余量',signed(after?.worst)+' mm',margin(after?.worst));
     }
+    const scope=plan.edits.length===1 ? e(plan.edits[0].ref) : plan.edits.length+' 个接口';
     const note=plan.edits.length?`复检后 ${c.conflicts} 项冲突 · ${c.missing} 个高度待测${c.blocked?' · '+c.blocked+' 个接口待核实':''}`:'当前没有可模拟的接口调整';
     $('guide').innerHTML=`<div class="row"><h2>接口修正</h2><small>${active?'正在预览复检':'模拟计算 · mm'}</small></div>
       ${switcher('policy',{lock:'锁定旧壳',expand:'允许扩孔'},policy)}
       <div class="fix">${recommendation}</div><div class="kvs">${facts}</div>
-      <div class="end">${button('run','', active?'↶　返回原始 B 版':plan.edits.length?'模拟修改并复检　→':'无可执行调整',active?'run alt':'run',!plan.edits.length?'disabled':'')}
+      <div class="end">${button('run','', active?'↶　返回原始 B 版':plan.edits.length?'模拟修改 '+scope+' 并复检　→':'无可执行调整',active?'run alt':'run',!plan.edits.length?'disabled':'')}
       <div class="hint">${note}</div></div>`;
     const alerts=[];
     if (active) alerts.push(`<div class="info">正在查看${isLock?'锁定旧壳':'允许扩孔'}复检结果。${plan.edits.map(edit=>e(describe(edit))).join('。')}。未写回工程。</div>`);
@@ -132,9 +133,9 @@
     const choices={faults:['需处理',high.length+failed.length+r.unknown.length],ports:['接口',r.ports.length],changes:['变更',r.changes.length],heights:['器件高度',parts.size]};
     $('tabs').innerHTML=Object.entries(choices).map(([key,[label,total]])=>button('tab',key,`${label}<small>${total}</small>`,key===tab?'on':'')).join('');
     const rows=[];
-    const add=(ref,type,flag,main,detail,cmd,action)=>{
+    const add=(ref,type,flag,main,detail,cmd,action,value=ref)=>{
       if(query && !(ref+' '+(parts.get(ref)?.model||'')).toLowerCase().includes(query)) return;
-      rows.push(`<div class="entry"><strong>${e(ref)}</strong><span class="pill ${type}">${e(flag)}</span><div class="content">${e(main)}<small>${e(detail)}</small></div>${cmd?button(cmd,ref,action,'link'):''}</div>`);
+      rows.push(`<div class="entry"><strong>${e(ref)}</strong><span class="pill ${type}">${e(flag)}</span><div class="content">${e(main)}<small>${e(detail)}</small></div>${cmd?button(cmd,value,action,'link'):''}</div>`);
     };
     if (tab==='faults'||tab==='ports') {
       for(const p of tab==='faults'?failed:r.ports) {
@@ -150,7 +151,17 @@
         const part=parts.get(p.ref);
         add(p.ref,p.margin<0?'conflict':'pass',p.margin<0?'器件超高':'净高通过',sides[p.side]+(p.margin<0?'缺 '+units(-p.margin):'余 '+units(p.margin))+' · 器件高 '+units(p.height),part.model+' · '+part.evidence,'height','看剖面');
       }
-      for(const ref of r.unknown) {
+      const groupRows=tab==='faults' && !query && r.unknown.length>5;
+      if(groupRows) {
+        const groups=missingGroups(bundle.b);
+        rows.push('<div class="batch">待测高度按型号和安装面分为 '+groups.length+' 组。查找位号可单独补录。</div>');
+        for(const g of groups) {
+          const refs=g.refs.slice(0,4).join('、')+(g.refs.length>4?' 等':'');
+          add(g.refs.length>1?g.refs.length+' 个':g.refs[0],'incomplete','缺少高度',
+            (g.model||'未提供型号')+' · '+(g.side==='top'?'顶面':'底面'),refs,'fill','补录高度',g.refs[0]);
+        }
+      }
+      if(!groupRows) for(const ref of r.unknown) {
         const part=parts.get(ref);
         add(ref,'incomplete','缺少高度',part.model+' · '+(part.side==='top'?'顶面':'底面'),part.evidence || '需要器件或装配尺寸','fill','补录高度');
       }
@@ -161,7 +172,7 @@
     }
     $('rows').innerHTML=rows.join('')||`<div class="empty">${query?'没有符合条件的位号':r.issues.length&&tab==='faults'?'请核对上方提示':'当前列表为空'}</div>`;
   }
-  function render() { summary();visual();guidance();settings();renderRecords(); }
+  function render(keepFields=false) { summary();visual();guidance();if(!keepFields)settings();renderRecords(); }
   function popup(title,content) {
     modal.innerHTML=`<div class="row"><h2 id="modal-title">${e(title)}</h2>${button('close','','×','close','aria-label="关闭"')}</div>
       <div class="stack">${content}</div><p role="alert" id="error" class="hot" style="margin-top:10px"></p>`;
@@ -180,7 +191,7 @@
       ${button('savePort','','更新尺寸并计算','btn primary')}`);
   }
   function value(id) {
-    if(!$ (id).checkValidity()) throw Error('请填写有效的'+$(id).parentElement.textContent.trim());
+    if(!$(id).checkValidity()) throw Error('请填写有效的'+$(id).parentElement.textContent.trim());
     return $(id).valueAsNumber;
   }
   function fill(ref) {
@@ -228,8 +239,12 @@
     if (cmd==='save') return save(val);
     if (cmd==='view') { mode=val;visual();return; }
     if (cmd==='policy') { policy=val;active=false; }
-    if (cmd==='run') { active=!active;tab='faults';$('filter').value='';mode='face'; }
-    if (cmd==='reset') return selectData(index);
+    if (cmd==='run') { active=!active; if(active && !report[policy].edits.some(edit=>edit.ref===report.current.ports[portIndex]?.ref)) portIndex=report.current.ports.findIndex(p=>p.ref===report[policy].edits[0]?.ref);tab='faults';$('filter').value='';mode='face'; }
+    if (cmd==='reset') {
+      if (!edited) return selectData(index);
+      return popup('恢复初始值','<p>本次修改的尺寸和补录高度会被清除。可先导出数据包保留记录。</p>'+button('resetOK','','确认恢复','btn primary'));
+    }
+    if (cmd==='resetOK') { selectData(index);modal.close();return; }
     if (cmd==='tab') {tab=val;renderRecords();$('rows').scrollTop=0;return;}
     if (cmd==='aperture') return editPort();
     if (cmd==='savePort') {
@@ -262,7 +277,7 @@
     }
     if(['top','bottom','tolerance'].includes(id)) {
       try {
-        const next=copy(data);next.spec[id]=value(id);update(next);
+        const next=copy(data);next.spec[id]=value(id);update(next,true);
       } catch(err) {toast(err.message);settings();}
     }
   });

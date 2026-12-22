@@ -86,7 +86,17 @@
     return data;
   }
   function canGroup(model) {
-    return !!model && !/^(unknown|null|未指定|未知|n\/?a|none|无|未提供|[-?]+)$/i.test(model.trim()) && !!model.trim();
+    return !!model && !/^(unknown|null|undefined|tbd|未指定|未知|未标注|未填写|未确认|未识别|缺失|待定|暂无|n\/?a|none|无|未提供|[-—?]+)$/i.test(model.trim()) && !!model.trim();
+  }
+  function missingGroups(board) {
+    const groups = new Map();
+    for (const p of board.parts) {
+      if (p.height!==null) continue;
+      const key = JSON.stringify([p.side,p.model,canGroup(p.model)?null:p.ref]);
+      if (!groups.has(key)) groups.set(key,{model:p.model,side:p.side,refs:[]});
+      groups.get(key).refs.push(p.ref);
+    }
+    return Array.from(groups.values()).sort((a,b)=>b.refs.length-a.refs.length);
   }
   function markdown(input, result = review(input)) {
     const {a,b,spec} = input;
@@ -110,7 +120,7 @@
       lines.push('');
       for (const issue of r.issues) lines.push('- ' + text(issue));
       for (const p of r.heights.filter(p => p.margin < 0)) lines.push('- ' + text(p.ref) + ' ' + sides[p.side] + '净空 ' + signed(p.margin) + '，器件高 ' + number(p.height));
-      if (r.unknown.length) lines.push('- 待测高度　' + r.unknown.map(text).join('、'));
+      if (r.unknown.length && r.unknown.length<=10) lines.push('- 待测高度　' + r.unknown.map(text).join('、'));
       lines.push('');
     }
     section('原板 A',result.base);
@@ -130,6 +140,13 @@
       lines.push('');
       section(title + '复检',plan.result);
     }
+    const groups=missingGroups(b);
+    if(groups.length) {
+      lines.push('## B 版待测高度 · '+groups.length+' 组','','相同型号和安装面仅供安排测量。先确认装配条件一致，再决定能否共用高度。','',
+        '| 型号 | 安装面 | 数量 | 位号 |','| --- | --- | ---: | --- |');
+      for(const g of groups) lines.push('| '+text(g.model || '未知')+' | '+(g.side==='top'?'顶面':'底面')+' | '+g.refs.length+' | '+g.refs.map(text).join('、')+' |');
+      lines.push('');
+    }
     lines.push('## 高度补录依据','');
     const manual = b.parts.filter(p => /^人工补录/.test(p.evidence));
     for (const p of manual) lines.push('- ' + text(p.ref) + '　' + number(p.height) + '　' + text(p.evidence));
@@ -137,7 +154,7 @@
     lines.push('', '各方案分别从 B 出发，只模拟所列调整，未写回 PCB。范围仅含直边矩形通孔、给定插头截面及平面净高。零余量位于公差边界。布线、强度、内部结构和真实装配需另行验证。','');
     return lines.join('\n');
   }
-  const api = { review, count, number, signed, describe, diff, supplement, canGroup, markdown, labels, directions, edges, sides, types, axis, unpack, copy, extras };
+  const api = { review, count, number, signed, describe, diff, supplement, canGroup, missingGroups, markdown, labels, directions, edges, sides, types, axis, unpack, copy, extras };
   if (typeof module === 'object') module.exports = api;
   else root.CaseLens = api;
 })(globalThis);

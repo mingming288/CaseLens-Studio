@@ -108,3 +108,43 @@ test('两方案恢复矮按键后仍需核实，补录 U3 并保留依据后通�
     assert.equal(byRef(current.heights, 'U3').margin, 1.6);
   }
 });
+
+test('四位号薄壳样例同时触发开孔和限高，复检后剩余按键冲突', () => {
+  const r = review(require('../samples/slim.json'));
+  assert.equal(r.base.status, 'pass');
+  assert.equal(r.current.ports[0].margins.right,-0.90);
+  for (const plan of [r.lock,r.expand]) {
+    assert.equal(plan.result.ports[0].margins.right,0);
+    assert.equal(plan.result.heights[0].ref,'SW1');
+    assert.equal(plan.result.heights[0].margin,-0.40);
+  }
+});
+
+test('Codex 中文尺寸提取回放与独立手填尺寸一致', () => {
+  const spec=require('../samples/natural-language/shell.json');
+  for(const key of ['top','bottom','tolerance','anchors']) assert.deepEqual(spec[key],samples.spec[key]);
+  assert.deepEqual(spec.ports,[samples.spec.ports[0]]);
+  const r=review({...samples,spec});
+  assert.equal(r.current.ports[0].margins.right,-0.85);
+  assert.equal(r.lock.result.ports[0].margins.right,0);
+  assert.equal(r.expand.result.ports[0].margins.right,0);
+});
+
+test('待测清单只按同面同型号合并，补录保留已有值和单独未知型号', () => {
+  const {missingGroups,markdown}=require('../workflow');
+  const data=structuredClone(samples);
+  const refs=['U3','U4','U2','R1','R2'];
+  for (const ref of refs) Object.assign(byRef(data.b.parts,ref),{model:'X',height:null});
+  byRef(data.b.parts,'U2').side='bottom';
+  for(const ref of ['R1','R2']) byRef(data.b.parts,ref).model='未知';
+  byRef(data.b.parts,'U1').model='X';
+  const groups=missingGroups(data.b);
+  assert.equal(groups.length,4);
+  assert.deepEqual(groups[0].refs, ['U3','U4']);
+  assert.match(markdown(data), /待测高度 · 4 组/);
+  assert.throws(()=>supplement(data,'R2',1,'示例',true));
+  const after=supplement(data,'U3',1.45,'示例',true);
+  assert.deepEqual(missingGroups(after.b).map(g=>g.refs),[['U2'],['R1'],['R2']]);
+  assert.equal(byRef(after.b.parts,'U4').height,1.45);
+  assert.equal(byRef(after.b.parts,'U1').height,byRef(data.b.parts,'U1').height);
+});
