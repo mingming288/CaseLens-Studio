@@ -2,11 +2,25 @@
 
 #嘉立创EDA AI生态热身赛
 
-**改版后还能沿用旧壳吗？** CaseLens 将两版 PCB 放在同一个旧壳坐标系下，计算接口四边余量与器件净高，比较移动接口和扩大开孔两种方案。报告会保留修正后仍存在的冲突和缺测项。当前版本为 0.1.0，本地开发版。
+**改版后还能沿用旧壳吗？** CaseLens 将两版 PCB 放在同一个旧壳坐标系下，计算接口四边余量与器件净高，比较移动接口和扩大开孔两种方案。报告会保留修正后仍存在的冲突和缺测项。
+
+[目标验收表](docs/目标验收表.md) · [五个可复现案例](#五个可复现案例) · [首轮 EDA 采集记录](docs/首轮验收.md)
+
+## 获取源码与安装
+
+1. 从 [Node.js 官网](https://nodejs.org/zh-cn/download)安装 18 或更新版本。终端执行 `node --version` 确认版本。核心检测器、命令行和离线报告均无第三方依赖，无需执行 `npm install`。
+2. 有 Git 的用户可在终端运行以下命令。也可以在[仓库首页](https://github.com/mingming288/CaseLens-Studio)选择 **Code → Download ZIP**，解压后在包含 `caselens.js` 的目录打开终端。
+
+```sh
+git clone https://github.com/mingming288/CaseLens-Studio.git
+cd CaseLens-Studio
+```
+
+3. 先运行下方演示。五个内置案例都可以离线复现。只有采集实际工程才需要嘉立创 EDA 专业版，采集脚本和 Python 测试需要 Python 3.9 或更新版本。
 
 ## 打开第一份报告
 
-使用 Node.js 18 或更新版本，核心检测器、命令行与离线报告均无第三方依赖。从本目录运行下面的命令。
+在仓库根目录执行以下命令。若已生成过默认报告，请改用 `node caselens.js --demo --out build/demo-02`，并打开新目录中的文件。
 
 ```sh
 node caselens.js --demo
@@ -21,7 +35,7 @@ node caselens.js --demo
 
 每次运行使用一个新输出目录，避免覆盖旧记录。默认只在程序错误时返回非零。加 `--check` 时按原始 B 版返回 0 通过、1 输入或运行错误、2 有冲突、3 待核实。若同时有冲突和缺测，返回 2 并列出两类问题。
 
-## 四个可复现案例
+## 五个可复现案例
 
 在仓库根目录依次运行。输出均为 mm。
 
@@ -30,6 +44,7 @@ node caselens.js --base samples/a.json --rev samples/a.json --shell samples/shel
 node caselens.js --base samples/a.json --rev samples/b.json --shell samples/shell.json --out build/02-revision
 node caselens.js --bundle samples/slim.json --out build/03-slim
 node caselens.js --base samples/a.json --rev samples/b.json --shell samples/natural-language/shell.json --out build/04-codex
+node caselens.js --bundle samples/unknown-model.json --out build/05-unknown
 ```
 
 | 案例 | 修改前预期 | 两个方案分别复检后 |
@@ -37,7 +52,14 @@ node caselens.js --base samples/a.json --rev samples/b.json --shell samples/natu
 | 01 原板重复输入 | 44 个位号，0 变化，J1 左右各 +0.35，整板通过 | 无需修改 |
 | 02 双接口控制板改版 | 5 个位号变化，J1 右侧 −0.85，SW1 上盖 −0.40，U3 高度未知 | 锁壳时 J1 沿 X 移 −0.85，或右扩 0.85。右侧均为 0，保留 SW1 和 U3 |
 | 03 薄壳按键 | 上盖 1.90，按键 2.00，公差 0.30，J1 右侧 −0.90 | J1 右侧为 0，按键仍有 0.40 干涉 |
-| 04 中文约束回放 | 原文中的 1 厘米与四分之一毫米分别转为 10 和 0.25。仅检查 J1 开孔，仍校验全部高度 | 与 02 的 J1、SW1、U3 一致 |
+| 04 中文约束回放 | 读取已保存的 Codex 提取结果，不调用模型。1 厘米与四分之一毫米分别转为 10 和 0.25。仅检查 J1 开孔，仍校验全部高度 | 与 02 的 J1、SW1、U3 一致 |
+| 05 接口型号缺失 | 两版 J1 均填“未知型号”，即使仅右移 0.50 也显示“待核实” | 两个方案均提示“接口型号未知”，不移动接口、不扩孔 |
+
+在每个输出目录打开 `index.html` 查看结果，或读取 `report.json` 中的 `current.status`。五例应依次为 `pass`、`conflict`、`conflict`、`conflict`、`incomplete`。如需在同一页演示改版冲突和型号缺失，执行下列命令，打开 `build/review/index.html` 后点击「切换样例」。该目录中的命令行报告只对应第一个案例。
+
+```sh
+node caselens.js --demo --extra samples/unknown-model.json --out build/review
+```
 
 [手算依据](samples/README.md) · [输入格式、公式与边界](docs/数据约定.md) · [Codex 提取原文与输出说明](samples/natural-language/README.md)
 
@@ -76,5 +98,7 @@ python3 -m unittest discover -s tests -p 'test_*.py'
 若开发环境已有 Playwright 与 Chromium，可另运行 `node tests/browser.cjs`。可通过环境变量 `BROWSER` 指定 Chromium 可执行文件。该项只访问临时生成的本地页面。
 
 ## 开发记录
+
+2026-12-29 将原始开发历史同步至 GitHub，修正“未知型号”等占位文本导致的接口误判与批量补录问题，增加案例 05 和回归测试。
 
 2026-12-18 曾用公开单板做可行性试验。2026-12-22，赛事页面入口从「审核中」变为「提交作品」，据此独立建库开发。原有预研仓库与记录保留，未引入其源代码。当前版本包含原创合成样例、一次 Codex 中文尺寸提取记录和公开样板的试验方法。第三方工程、用户工程与实机采集快照均未纳入源码。尚未完成真实量产改版对及对应外壳的实测验证。
