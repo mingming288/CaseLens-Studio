@@ -61,6 +61,20 @@ test('分文件输入通过返回 0，仅缺高度返回 3，均可读取报告'
   assert.deepEqual(current.unknown, ['U3']);
 });
 
+test('两版都缺少接口型号时返回 3，报告解释原因且不建议移件或扩孔', t => {
+  const { read, run } = sandbox(t);
+  run(3, '--bundle', require.resolve('../samples/unknown-model.json'), '--out', 'review', '--check');
+  const { current, lock, expand } = JSON.parse(read('review/report.json'));
+  assert.equal(current.status, 'incomplete');
+  assert.equal(current.ports[0].reason, '接口型号未知');
+  for (const plan of [lock, expand]) {
+    assert.deepEqual(plan.edits, []);
+    assert.deepEqual(plan.blocked, [{ ref: 'J1', reason: '接口型号未知' }]);
+    assert.equal(plan.result.status, 'incomplete');
+  }
+  assert.match(read('review/report.md'), /接口型号未知/);
+});
+
 test('输出目录已存在时返回 1，原报告保留，不追加其他文件', t => {
   const { file, read, run } = sandbox(t);
   fs.mkdirSync(file('archive'));

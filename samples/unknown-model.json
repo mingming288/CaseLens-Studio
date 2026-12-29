@@ -1,0 +1,25 @@
+{
+  "a": {
+    "name": "单接口板 A",
+    "source": { "kind": "synthetic", "note": "尺寸为示例，接口型号缺失。" },
+    "width": 80, "depth": 44, "radius": 3,
+    "parts": [
+      { "ref": "J1", "model": "未知型号", "x": 20, "y": 4, "angle": 0, "side": "top", "height": 2, "evidence": "合成样例" }
+    ]
+  },
+  "b": {
+    "name": "单接口板 B",
+    "source": { "kind": "synthetic", "note": "J1 右移 0.5 mm，仍未确认型号。" },
+    "width": 80, "depth": 44, "radius": 3,
+    "parts": [
+      { "ref": "J1", "model": "未知型号", "x": 20.5, "y": 4, "angle": 0, "side": "top", "height": 2, "evidence": "合成样例" }
+    ]
+  },
+  "spec": {
+    "top": 3, "bottom": 1, "tolerance": 0.25, "anchors": [],
+    "ports": [
+      { "ref": "J1", "edge": "bottom", "offset": 0, "z": 1.5, "w": 6, "h": 3,
+        "hole": { "u": 20, "z": 1.5, "w": 8.5, "h": 4.5 } }
+    ]
+  }
+}

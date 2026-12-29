@@ -155,7 +155,14 @@
     return ports.find(q => p !== q && p.edge === q.edge && meet(rect, q.hole));
   }
 
-  const unknownModel = /^(?:[-—?]+|未知|未标注|未填写|未指定|未确认|未识别|未提供|无|缺失|待定|暂无|unknown|null|undefined|n\/?a|none|tbd)$/i;
+  const unknownModel = /^(?:[-—–?]+|(?:型号)?(?:未知|未标注|未填写|未指定|未确认|未识别|未提供|无|缺失|待定|暂无|待测|待确认|不明|不详)(?:型号)?|unknown(?: model)?|null|undefined|n\/?a|none|tbd)$/i;
+
+  function isKnownModel(model) {
+    if (typeof model !== 'string') return false;
+    // Fold full-width placeholders only. Actual part numbers must match verbatim.
+    const label = model.normalize('NFKC').trim();
+    return label.length > 0 && !unknownModel.test(label);
+  }
 
   function invalidReason(board, ports, p, old, part) {
     if (outside(board, p.edge, p.hole)) return '原孔超出板边直线段';
@@ -164,8 +171,7 @@
     if (!old || !part) return !old ? '基准版缺少此位号' : '待检版缺少此位号';
     if (old.side !== part.side) return '接口安装面发生变化';
     if (part.side !== 'top') return '仅支持顶面接口';
-    if (!old.model.trim() || !part.model.trim() ||
-        unknownModel.test(old.model.trim()) || unknownModel.test(part.model.trim())) return '接口型号未知';
+    if (!isKnownModel(old.model) || !isKnownModel(part.model)) return '接口型号未知';
     if (old.model !== part.model) return '接口型号变化，需重新确认截面';
     if (rotated(old.angle, part.angle)) return '接口朝向变化，需重新确认截面';
     const normal = horizontal(p.edge) ? 'y' : 'x';
@@ -275,6 +281,6 @@
     return { status, issues, ports, heights, unknown, changes: changedParts(before, after) };
   }
 
-  if (typeof module !== 'undefined' && module.exports) module.exports = { analyze };
-  else globalThis.analyze = analyze;
+  if (typeof module !== 'undefined' && module.exports) module.exports = { analyze, isKnownModel };
+  else Object.assign(globalThis, { analyze, isKnownModel });
 })();

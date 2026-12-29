@@ -130,6 +130,22 @@ test('Codex 中文尺寸提取回放与独立手填尺寸一致', () => {
   assert.equal(r.expand.result.ports[0].margins.right,0);
 });
 
+test('同面器件的型号都是占位文本时，只能逐件补录高度', () => {
+  const { missingGroups } = require('../workflow');
+  const data = structuredClone(samples);
+  data.b = structuredClone(data.a);
+  for (const model of ['未知型号', '无型号', '型号未知', '未填写型号', '待测', '？', ' Ｎ／Ａ ']) {
+    for (const ref of ['R1', 'R2']) Object.assign(byRef(data.b.parts, ref), { model, height: null });
+    assert.deepEqual(missingGroups(data.b).map(g => g.refs), [['R1'], ['R2']], model);
+    assert.throws(() => supplement(data, 'R1', 0.5, '样例 R1', true), /型号不明/);
+    const revised = supplement(data, 'R1', 0.5, '样例 R1');
+    assert.equal(byRef(revised.b.parts, 'R2').height, null);
+    const { current } = review(revised);
+    assert.deepEqual(current.unknown, ['R2']);
+    assert.equal(current.status, 'incomplete');
+  }
+});
+
 test('待测清单只按同面同型号合并，补录保留已有值和单独未知型号', () => {
   const {missingGroups,markdown}=require('../workflow');
   const data=structuredClone(samples);

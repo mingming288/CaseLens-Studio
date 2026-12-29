@@ -205,7 +205,8 @@ test('缺少接口、换料、转向、翻面和未知型号均不可直接复�
     ({ b }) => { b.parts[0].side = 'bottom'; },
     ({ a, b }) => { a.parts[0].side = b.parts[0].side = 'bottom'; }
   ];
-  for (const model of ['未知', '未提供', 'UNKNOWN', '', 'N/A', '?']) {
+  for (const model of ['未知', '未提供', 'UNKNOWN', '', 'N/A', '?', '未知型号', '型号未知',
+    '无型号', '未填写型号', '待测', '？', ' Ｎ／Ａ ', 'Unknown Model']) {
     cases.push(({ a, b }) => { a.parts[0].model = b.parts[0].model = model; });
   }
   for (const change of cases) {
@@ -220,6 +221,16 @@ test('缺少接口、换料、转向、翻面和未知型号均不可直接复�
     assert.equal(result.ports[0].repair, null);
     assert.equal(result.ports[0].lock, null);
   }
+});
+
+test('真实料号按原文比对，保留包含占位词的型号与全半角差异', () => {
+  const { a, b, spec } = fixture();
+  for (const model of ['NA-01', 'TBD-123', 'ＩＯ６']) {
+    a.parts[0].model = b.parts[0].model = model;
+    assert.equal(analyze(a, b, spec).status, 'pass');
+  }
+  b.parts[0].model = 'IO6';
+  assert.match(analyze(a, b, spec).ports[0].reason, /接口型号变化/);
 });
 
 test('缺少一个接口不会掩盖其他接口的冲突，空清单也不能通过', () => {

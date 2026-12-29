@@ -1,7 +1,7 @@
 'use strict';
 // One workflow for the CLI and the offline viewer. Every plan starts from B.
 (function (root) {
-  const analyzePair = typeof module === 'object' ? require('./core').analyze : root.analyze;
+  const { analyze: analyzePair, isKnownModel: canGroup } = typeof module === 'object' ? require('./core') : root;
   const copy = x => JSON.parse(JSON.stringify(x));
   const directions = { left: '左', right: '右', up: '上', down: '下' };
   const edges = { left: '左边', right: '右边', top: '上边', bottom: '下边' };
@@ -84,9 +84,6 @@
     }
     analyzePair(data.a,data.b,data.spec);
     return data;
-  }
-  function canGroup(model) {
-    return !!model && !/^(unknown|null|undefined|tbd|未指定|未知|未标注|未填写|未确认|未识别|缺失|待定|暂无|n\/?a|none|无|未提供|[-—?]+)$/i.test(model.trim()) && !!model.trim();
   }
   function missingGroups(board) {
     const groups = new Map();
