@@ -4,7 +4,7 @@
 
 **改版后还能沿用旧壳吗？** CaseLens 将两版 PCB 放在同一个旧壳坐标系下，计算接口四边余量与器件净高，比较移动接口和扩大开孔两种方案。报告会保留修正后仍存在的冲突和缺测项。
 
-[目标验收表](docs/目标验收表.md) · [五个可复现案例](#五个可复现案例) · [OpenAI 三项实测](docs/OpenAI实测.md) · [首轮 EDA 采集记录](docs/首轮验收.md)
+[目标验收表](docs/目标验收表.md) · [五个可复现案例](#五个可复现案例) · [OpenAI 三项实测](docs/OpenAI实测.md) · [首轮 EDA 采集记录](docs/首轮验收.md) · [第三方装配对照](docs/third-party/README.md)
 
 ## 获取源码与安装
 
@@ -80,6 +80,21 @@ node scripts/verify-openai.js --live build/openai-review
 ```
 
 [实测报告与预期结果](docs/OpenAI实测.md) · [原始提示词及回答](samples/openai/) · [模型标识及逐次运行记录](samples/openai/run.json)
+
+## 第三方装配对照
+
+两组开源硬件案例可用于核对公开板图、作者试装记录和软件适用范围。**本项目尚未完成自有两版 PCB 与同一旧壳的装配实测。**
+
+- **Amiga DB23**　独立脚本提取 Rev 1B 和 1C 的局部板宽。在作者给出的 20 mm 柱间净宽下，总宽差从 −0.60 mm 变为 +0.20 mm。该值未扣公差，不能当作单边实测间隙。壳内螺柱避让超出当前检测器的范围。
+- **RAMA M65-A**　两款公开 Rev2 板图中的 J1 均在底面。用 CaseLens 合成样例单独复查这个条件，检测器暂停提出移件和扩孔建议。
+
+在仓库根目录执行以下命令，离线核对数据摘录、计算和底面接口处理。要重新提取上游四份板图，可在命令末尾增加 `--fetch`，需联网并安装 curl。
+
+```sh
+node docs/third-party/verify.js --caselens .
+```
+
+[来源及复现方法](docs/third-party/README.md) · [两页对照报告](docs/third-party/output/pdf/CaseLens-第三方装配对照.pdf) · [数据摘录与核对结果](docs/third-party/evidence.json)
 
 ## 接入嘉立创 EDA 专业版
 

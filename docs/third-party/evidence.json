@@ -1,0 +1,124 @@
+{
+  "date": "2027-01-02",
+  "boards": [
+    {
+      "name": "1B",
+      "source": "https://github.com/jbilander/Amiga_DB23_video_adapter/blob/e0b030e4f83d283ad0d1b3228e655aefa54593cf/KiCad/Amiga_DB23_video_adapter.kicad_pcb",
+      "sha256": "a77e757107e22a2fdfa8b0b4d56aa27d60bd1902cb9eafcc04c3d615de05f92c",
+      "outerX": [
+        89.2,
+        123.8
+      ],
+      "waist": [
+        [
+          96.2,
+          59.6,
+          96.2,
+          64.2
+        ],
+        [
+          116.8,
+          59.6,
+          116.8,
+          64.2
+        ]
+      ]
+    },
+    {
+      "name": "1C",
+      "source": "https://github.com/jbilander/Amiga_DB23_video_adapter/blob/0f3a2fc066db5127701265b44acdf6ba81270c2c/KiCad/Amiga_DB23_video_adapter.kicad_pcb",
+      "sha256": "27d6db3345faf5b698f984ccf5bd06579f4d2eac029ab58b495ab9b7af54adc5",
+      "outerX": [
+        89.2,
+        123.8
+      ],
+      "waist": [
+        [
+          96.6,
+          60,
+          96.6,
+          63.8
+        ],
+        [
+          116.4,
+          60,
+          116.4,
+          63.8
+        ]
+      ]
+    },
+    {
+      "name": "S",
+      "source": "https://github.com/mymakercorner/Phoenix_Project_No1/blob/d2bd5972dfa64ecfb13d459d21b25cd03d74d51b/kicad_projects/typeS/Phoenix_Project_No1-TypeS.kicad_pcb",
+      "sha256": "65e4ee1209e5853648effe809fb751da393fe210babae7a98f144368b32ab33b",
+      "rev": "2",
+      "part": "mymakercorner:HRO-U-M-M5DD-W-1",
+      "layer": "B.Cu",
+      "at": [
+        9.52,
+        -2.46,
+        180
+      ],
+      "value": "USB_B_Mini"
+    },
+    {
+      "name": "H",
+      "source": "https://github.com/mymakercorner/Phoenix_Project_No1/blob/d2bd5972dfa64ecfb13d459d21b25cd03d74d51b/kicad_projects/typeH/Phoenix_Project_No1-TypeH.kicad_pcb",
+      "sha256": "7cf8bafef08b33b6e0e06a7b66b75134222394b5750144c74b05bff6625db14e",
+      "rev": "2",
+      "part": "mymakercorner:HRO-U-M-M5DD-W-1",
+      "layer": "B.Cu",
+      "at": [
+        9.52,
+        -2.46,
+        180
+      ],
+      "value": "USB_B_Mini"
+    }
+  ],
+  "postSpacingSource": "https://github.com/jbilander/Amiga_DB23_video_adapter/blob/a4799ab2e28174d3679d5f9491d9636852d0e435/README.md#L223-L245",
+  "calculation": {
+    "source": "third_party",
+    "unit": "mm",
+    "db23": {
+      "y": 62,
+      "rev": [
+        "1B",
+        "1C"
+      ],
+      "widths": [
+        20.6,
+        19.8
+      ],
+      "totalAt20": [
+        -0.6,
+        0.2
+      ],
+      "approxTotalAt21_5": [
+        0.9,
+        1.7
+      ],
+      "tolerance": null
+    },
+    "phoenix": {
+      "S_H_Rev2_J1": [
+        9.52,
+        -2.46,
+        180
+      ],
+      "layer": "B.Cu"
+    },
+    "ownAssembly": false,
+    "measuredClearance": null,
+    "predictionError": null
+  },
+  "caselensCommit": "7aabd2d0c864478d16cb7e85cdbd6c2ebcd2cca1",
+  "softwareCheck": {
+    "scope": "synthetic_J1_side_only",
+    "topValid": true,
+    "bottomValid": false,
+    "reason": "仅支持顶面接口",
+    "lockEdits": [],
+    "expandEdits": []
+  }
+}
