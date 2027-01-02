@@ -1,0 +1,1 @@
+{"rightBefore":-0.85,"rightAfter":[0,0],"heightMargins":{"SW1":-0.4},"measureHeight":["U3"],"boardPass":false,"explanation":"lock 和 expand 均将 J1 右余量从 -0.85 mm 修正至 0 mm，消除冲突但处于边界，SW1 仍超高 0.4 mm，U3 高度待测，两种方案均不能判定整板通过。"}

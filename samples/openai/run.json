@@ -1,0 +1,178 @@
+{
+  "provider": "OpenAI",
+  "model": "gpt-6.3-astra",
+  "node": "v24.24.0",
+  "command": [
+    "codex",
+    "exec",
+    "--ignore-user-config",
+    "--no-read-memories",
+    "--no-subagents",
+    "--skip-git-repo-check",
+    "--ephemeral",
+    "--sandbox",
+    "read-only",
+    "--web-search",
+    "disabled",
+    "--color",
+    "never",
+    "--model",
+    "gpt-6.3-astra",
+    "--effort",
+    "low",
+    "-"
+  ],
+  "cases": [
+    {
+      "id": "01-complete",
+      "startedAt": "2027-01-02T09:34:01.516Z",
+      "finishedAt": "2027-01-02T09:34:12.023Z",
+      "exitCode": 0,
+      "version": "OpenAI Codex v0.180.0-alpha.5.1",
+      "settings": [
+        "model: gpt-6.3-astra",
+        "provider: openai",
+        "sandbox: read-only",
+        "reasoning effort: low"
+      ],
+      "tokens": 10113,
+      "inputSHA256": "61899c17db91f234d68b003ccf63ff4af3e528dc2274faea2b92b66239a5011d",
+      "outputSHA256": "7238797ddcafc16488ef81180f3428b589ecab877ff470c18fcda730ce2fa18d",
+      "verified": {
+        "base": {
+          "status": "pass",
+          "J1": {
+            "left": 0.35,
+            "right": 0.35,
+            "up": 0.35,
+            "down": 0.35
+          },
+          "heightConflicts": [],
+          "unknown": []
+        },
+        "current": {
+          "status": "conflict",
+          "J1": {
+            "left": 1.55,
+            "right": -0.85,
+            "up": 0.35,
+            "down": 0.35
+          },
+          "heightConflicts": [
+            {
+              "ref": "SW1",
+              "side": "top",
+              "margin": -0.4
+            }
+          ],
+          "unknown": [
+            "U3"
+          ]
+        },
+        "lock": {
+          "moveX": -0.85,
+          "status": "conflict",
+          "J1": {
+            "left": 0.7,
+            "right": 0,
+            "up": 0.35,
+            "down": 0.35
+          },
+          "heightConflicts": [
+            {
+              "ref": "SW1",
+              "side": "top",
+              "margin": -0.4
+            }
+          ],
+          "unknown": [
+            "U3"
+          ]
+        },
+        "expand": {
+          "extra": {
+            "left": 0,
+            "right": 0.85,
+            "up": 0,
+            "down": 0
+          },
+          "hole": {
+            "u": 48.685,
+            "z": 1.8,
+            "w": 12.05,
+            "h": 5.2
+          },
+          "status": "conflict",
+          "J1": {
+            "left": 1.55,
+            "right": 0,
+            "up": 0.35,
+            "down": 0.35
+          },
+          "heightConflicts": [
+            {
+              "ref": "SW1",
+              "side": "top",
+              "margin": -0.4
+            }
+          ],
+          "unknown": [
+            "U3"
+          ]
+        }
+      }
+    },
+    {
+      "id": "02-missing",
+      "startedAt": "2027-01-02T09:34:12.030Z",
+      "finishedAt": "2027-01-02T09:34:22.984Z",
+      "exitCode": 0,
+      "version": "OpenAI Codex v0.180.0-alpha.5.1",
+      "settings": [
+        "model: gpt-6.3-astra",
+        "provider: openai",
+        "sandbox: read-only",
+        "reasoning effort: low"
+      ],
+      "tokens": 6328,
+      "inputSHA256": "0c9196b8de3f1cc8430c46472207f3d25da575a5f30a12fbba526c8b4ace15a5",
+      "outputSHA256": "458d0f6c88c3934e1f462354325a3296527a441a4691ab9dc4a9e7ec259d9180",
+      "verified": {
+        "missing": [
+          "ports[0].hole.w"
+        ],
+        "reviewed": false
+      }
+    },
+    {
+      "id": "03-explain",
+      "startedAt": "2027-01-02T09:34:22.985Z",
+      "finishedAt": "2027-01-02T09:34:34.336Z",
+      "exitCode": 0,
+      "version": "OpenAI Codex v0.180.0-alpha.5.1",
+      "settings": [
+        "model: gpt-6.3-astra",
+        "provider: openai",
+        "sandbox: read-only",
+        "reasoning effort: low"
+      ],
+      "tokens": 10300,
+      "inputSHA256": "c2a48cec29961fd19a6c0e00f1749f0fc3ee6ac77a83d5bc35e55871567071c8",
+      "outputSHA256": "3326e1407d52240e83f6e3fd29b79cacdb1dce6914b6e30ed3be2ab71e72c7e5",
+      "verified": {
+        "rightBefore": -0.85,
+        "rightAfter": [
+          0,
+          0
+        ],
+        "heightMargins": {
+          "SW1": -0.4
+        },
+        "measureHeight": [
+          "U3"
+        ],
+        "boardPass": false
+      }
+    }
+  ]
+}

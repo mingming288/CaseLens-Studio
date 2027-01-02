@@ -1,0 +1,2 @@
+samples/openai/*.txt text eol=lf
+samples/openai/*.json text eol=lf

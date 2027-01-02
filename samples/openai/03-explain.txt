@@ -1,0 +1,5 @@
+不调用工具，不访问文件或网络。只返回一个 JSON 对象，不要 Markdown。
+下面是 CaseLens 对合成板卡的检测摘要，单位 mm。current 为未改的 B 版，lock 与 expand 分别为两种模拟复检。J1 中负余量代表冲突，零为边界。heightConflicts 是净高冲突，unknown 是尚未测量高度的位号。
+请提取复检仍存的问题及待测清单，不补猜缺失值。只返回这些字段：
+rightBefore 为 B 版原始 J1 右余量，rightAfter 为按 lock、expand 顺序的两个右余量数组，heightMargins 为两种方案共同剩余的净高冲突（位号到带符号余量的对象），measureHeight 为待测高度位号数组，boardPass 为两种方案是否都可判整板通过的布尔值，explanation 为一句中文解释，写明接口位号及修正效果、超高位号和量值、待测位号、整板结论。不要提供未验证的实物尺寸。
+检测摘要：{"base":{"status":"pass","J1":{"left":0.35,"right":0.35,"up":0.35,"down":0.35},"heightConflicts":[],"unknown":[]},"current":{"status":"conflict","J1":{"left":1.55,"right":-0.85,"up":0.35,"down":0.35},"heightConflicts":[{"ref":"SW1","side":"top","margin":-0.4}],"unknown":["U3"]},"lock":{"moveX":-0.85,"status":"conflict","J1":{"left":0.7,"right":0,"up":0.35,"down":0.35},"heightConflicts":[{"ref":"SW1","side":"top","margin":-0.4}],"unknown":["U3"]},"expand":{"extra":{"left":0,"right":0.85,"up":0,"down":0},"hole":{"u":48.685,"z":1.8,"w":12.05,"h":5.2},"status":"conflict","J1":{"left":1.55,"right":0,"up":0.35,"down":0.35},"heightConflicts":[{"ref":"SW1","side":"top","margin":-0.4}],"unknown":["U3"]}}
